@@ -26,7 +26,7 @@
                     <div class="card">
                         <div class="card-body">
                             <p>
-                            <img loading="lazy" src="{{ asset($tour->mainImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del {{$tour->name}}" title="{{$tour->name}}" class="img-aspect-4-3 card-img img-fluid">
+                            <img loading="lazy" src="{{ \App\Support\CardImage::card($tour->mainImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del {{$tour->name}}" title="{{$tour->name}}" class="img-aspect-4-3 card-img img-fluid">
                             </p>
                             <h5 class="card-title" title="{{$tour->name}}">{{$tour->name}}</h5>
                             <div class="card-subtitle mb-2 text-muted" title="Resumen">

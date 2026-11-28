@@ -18,7 +18,7 @@
                         data-caption="{{ $img->name }}, Subida el {{ $img->created_at->format('d-m-Y') }}"
                         data-size="lg"
                         data-type="image">
-                        <img src="{{ asset($img->path) }}?250"
+                        <img src="{{ \App\Support\CardImage::card($img->path) }}"
                             class="img-fluid img-thumbnail rounded shadow-sm zoom"
                             alt="{{ filled($img->name) ? $img->name : 'Foto de la galería' }}"
                             loading="lazy"

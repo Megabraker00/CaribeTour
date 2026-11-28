@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use App\Models\Concerns\BelongsToStatus;
+use App\Support\CardImage;
 use App\Support\RichHtml;
 use Illuminate\Support\Str;
 
@@ -174,6 +175,8 @@ class Blog extends Model
 
         $file->move($absoluteDir, $filename);
 
+        CardImage::writeDisplayCopies($relativeDir.'/'.$filename);
+
         return $this->images()->create([
             'name' => pathinfo($filename, PATHINFO_FILENAME),
             'alt' => $alt,
@@ -187,6 +190,7 @@ class Blog extends Model
     {
         foreach ($this->images()->get() as $img) {
             if ($img->path) {
+                CardImage::forget($img->path);
                 $full = public_path($img->path);
                 if (File::exists($full)) {
                     File::delete($full);

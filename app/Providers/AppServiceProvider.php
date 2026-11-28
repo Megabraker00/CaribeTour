@@ -2,6 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Blog;
+use App\Models\Category;
+use App\Models\Image;
+use App\Models\Itinerary;
+use App\Models\Metadata;
+use App\Models\Product;
+use App\Models\Segment;
+use App\Models\Slide;
+use App\Observers\PublicCatalogObserver;
 use App\Support\TourSearch;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
@@ -27,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
         //view()->share('categories', $categories_search);
 
         Paginator::useBootstrapFive();
+
+        $catalog = PublicCatalogObserver::class;
+        foreach ([Product::class, Itinerary::class, Segment::class, Slide::class, Blog::class, Category::class, Image::class, Metadata::class] as $model) {
+            $model::observe($catalog);
+        }
 
         View::composer('components.buscador', function ($view) {
             $view->with([

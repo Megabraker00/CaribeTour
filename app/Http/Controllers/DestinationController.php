@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\PublicCatalogCache;
 use App\Support\StructuredData;
 use App\Support\TourSearch;
 use Illuminate\Http\Request;
@@ -13,18 +14,25 @@ class DestinationController extends Controller
 {
     public function countryIndex()
     {
-        $parentCategories = Category::query()
-            ->whereNull('parent_id')
-            ->publiclyAvailable()
-            ->whereHas('subCategories.products', function ($products) {
-                $products->publicVisibleTour();
-            })
-            ->with(['images'])
-            ->get();
+        [$categories, $prices] = PublicCatalogCache::remember('destinations', function () {
+            $parentCategories = Category::query()
+                ->whereNull('parent_id')
+                ->publiclyAvailable()
+                ->whereHas('subCategories.products', function ($products) {
+                    $products->publicVisibleTour();
+                })
+                ->with(['images'])
+                ->get();
+
+            return [
+                $parentCategories,
+                $this->formattedLowestPrices($parentCategories->pluck('id'), true),
+            ];
+        });
 
         return view('destination.destinos', [
-            'categories' => $parentCategories,
-            'prices' => $this->formattedLowestPrices($parentCategories->pluck('id'), true),
+            'categories' => $categories,
+            'prices' => $prices,
         ]);
     }
 
@@ -44,28 +52,37 @@ class DestinationController extends Controller
             return view('unavailable');
         }
 
-        $subCategories = $parentCategory
-            ->subCategories()
-            ->publiclyAvailable()
-            ->whereHas('products', function ($q) {
-                $q->publicVisibleTour();
-            })
-            ->with(['images'])
-            ->orderBy('name')
-            ->get();
+        $page = PublicCatalogCache::remember('country.'.$parentCategory->id, function () use ($parentCategory) {
+            $subCategories = $parentCategory
+                ->subCategories()
+                ->publiclyAvailable()
+                ->whereHas('products', function ($q) {
+                    $q->publicVisibleTour();
+                })
+                ->with(['images'])
+                ->orderBy('name')
+                ->get();
+
+            return [
+                'subCategories' => $subCategories,
+                'prices' => $this->formattedLowestPrices($subCategories->pluck('id')),
+                'metaDescription' => $this->publishedDescription(
+                    $parentCategory,
+                    'Tours y provincias en '.$parentCategory->name.'. Compara salidas y el precio por persona.'
+                ),
+                'ogImage' => $this->openGraphImage(
+                    $parentCategory,
+                    $this->firstPublicTour($subCategories->pluck('id'))
+                ),
+            ];
+        });
 
         return view('destination.pais', [
             'category' => $parentCategory,
-            'subCategories' => $subCategories,
-            'prices' => $this->formattedLowestPrices($subCategories->pluck('id')),
-            'metaDescription' => $this->publishedDescription(
-                $parentCategory,
-                'Tours y provincias en '.$parentCategory->name.'. Compara salidas y el precio por persona.'
-            ),
-            'ogImage' => $this->openGraphImage(
-                $parentCategory,
-                $this->firstPublicTour($subCategories->pluck('id'))
-            ),
+            'subCategories' => $page['subCategories'],
+            'prices' => $page['prices'],
+            'metaDescription' => $page['metaDescription'],
+            'ogImage' => $page['ogImage'],
         ]);
     }
 
@@ -98,24 +115,34 @@ class DestinationController extends Controller
             return view('unavailable');
         }
 
-        $tours = $subCategory->products()
-            ->publicVisibleTour()
-            ->with(['images', 'category.parentCategory'])
-            ->paginate(4);
+        $pageNumber = request()->query('page', 1);
+        $pageNumber = is_numeric($pageNumber) ? max(1, (int) $pageNumber) : 1;
 
-        $categories_search = Category::query()->publiclyAvailable()->whereNotNull('parent_id')->get();
+        $page = PublicCatalogCache::remember('province.'.$subCategory->id.'.page.'.$pageNumber, function () use ($subCategory, $parentCategory) {
+            $tours = $subCategory->products()
+                ->publicVisibleTour()
+                ->with(['images', 'category.parentCategory'])
+                ->paginate(4);
 
-        view()->share('categories', $categories_search);
+            return [
+                'tours' => $tours,
+                'categories_search' => Category::query()->publiclyAvailable()->whereNotNull('parent_id')->get(),
+                'metaDescription' => $this->publishedDescription(
+                    $subCategory,
+                    'Tours en '.$subCategory->name.', '.$parentCategory->name.'. Consulta fechas y el precio por persona.'
+                ),
+                'ogImage' => $this->openGraphImage($subCategory, $tours->first()),
+            ];
+        });
+
+        view()->share('categories', $page['categories_search']);
 
         return view('destination.provincia', [
             'countrySlug' => $country,
             'province' => $subCategory,
-            'tours' => $tours,
-            'metaDescription' => $this->publishedDescription(
-                $subCategory,
-                'Tours en '.$subCategory->name.', '.$parentCategory->name.'. Consulta fechas y el precio por persona.'
-            ),
-            'ogImage' => $this->openGraphImage($subCategory, $tours->first()),
+            'tours' => $page['tours'],
+            'metaDescription' => $page['metaDescription'],
+            'ogImage' => $page['ogImage'],
         ]);
     }
 

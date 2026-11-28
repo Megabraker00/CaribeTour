@@ -21,7 +21,7 @@
                 <a href="{{ $relatedUrl }}" class="text-decoration-none">
                     <div class="card shadow zoom">
                         <div class="card-body">
-                            <img loading="lazy" src="{{ asset($relatedImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del {{ $related->name }}" title="{{ $related->name }}" class="img-aspect-4-3 card-img img-fluid" decoding="async">
+                            <img loading="lazy" src="{{ \App\Support\CardImage::card($relatedImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del {{ $related->name }}" title="{{ $related->name }}" class="img-aspect-4-3 card-img img-fluid" decoding="async">
                         </div>
                         <div class="card-footer">
                             <h3 class="h5 card-title" title="{{ $related->name }}">{{ $related->name }}</h3>

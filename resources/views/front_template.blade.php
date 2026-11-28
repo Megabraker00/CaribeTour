@@ -2,7 +2,7 @@
 <html lang="es-ES">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://m.stripe.network https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://js.stripe.com; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://js.stripe.com https://r.stripe.com https://q.stripe.com https://merchant-ui-api.stripe.com https://m.stripe.network https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://m.stripe.network https://www.google.com https://maps.google.com; manifest-src 'self'; worker-src 'self' blob:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://m.stripe.network https://maps.googleapis.com https://maps.gstatic.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://js.stripe.com; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://js.stripe.com https://r.stripe.com https://q.stripe.com https://merchant-ui-api.stripe.com https://m.stripe.network https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://m.stripe.network https://www.google.com https://maps.google.com; manifest-src 'self'; worker-src 'self' blob:;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @php
         $pageTitle = trim($__env->yieldContent('title', 'Especialistas en viajes al Caribe'));
@@ -59,18 +59,32 @@
     <!-- Performance -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <!-- Bootstrap 5.0.2 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Google Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@400;600&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap">
-
+    <link rel="preload" href="{{ asset('fonts/signika/signika-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link href="{{ asset('css/style.css') }}" rel="stylesheet"/>
     <style>
+        @font-face {
+            font-family: 'Signika';
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: swap;
+            src: url('{{ asset('fonts/signika/signika-latin-ext.woff2') }}') format('woff2');
+            unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+        }
+
+        @font-face {
+            font-family: 'Signika';
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: swap;
+            src: url('{{ asset('fonts/signika/signika-latin.woff2') }}') format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
         a {
             text-decoration: none;
         }

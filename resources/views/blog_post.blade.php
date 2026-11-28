@@ -20,7 +20,7 @@
             <div class="col-md-8">
 
                 <article>
-                    <img src="{{ asset($post->mainImage()?->path ?? 'images/i-love-bootstrap2.png') }}" class="img-thumbnail mb-4" alt="{{ $post->mainImageAlt() }}" width="822">
+                    <img src="{{ \App\Support\CardImage::hero($post->mainImage()?->path ?? 'images/i-love-bootstrap2.png') }}" class="img-thumbnail mb-4" alt="{{ $post->mainImageAlt() }}" width="822">
                     <h1 class="h2">{{ $post->name }}</h1>
                     <hr>
                     {!! $post->content !!}

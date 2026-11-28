@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-lg-6 mb-4">
                 <img
-                    src="{{ asset($service->mainImage?->path ?? 'images/image_12.jpg') }}"
+                    src="{{ \App\Support\CardImage::hero($service->mainImage?->path ?? 'images/image_12.jpg') }}"
                     alt="Imagen de {{ $service->name }}"
                     class="img-fluid rounded shadow-sm"
                     loading="lazy"

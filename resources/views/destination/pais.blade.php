@@ -18,7 +18,7 @@
                 <div class="card mb-3">
                 <div class="row g-0">
                   <div class="col-md-6">
-                    <img src="{{ asset($paisHeroSrc) }}" class="img-fluid rounded-start" alt="{{ $category->name }}">
+                    <img src="{{ \App\Support\CardImage::hero($paisHeroSrc) }}" class="img-fluid rounded-start" alt="{{ $category->name }}">
                   </div>
                   <div class="col-md-6">
                     <div class="card-body">
@@ -50,7 +50,7 @@
                     <a href="{{ route('destinos.provincia', ['country' => $category->slug, 'province' => $subCategory->slug]) }}" class="text-decoration-none">
                     <div class="card shadow zoom">
                         <div class="card-body">
-                            <img src="{{ asset($provImgSrc) }}" alt="Imagen de {{$subCategory->name}}" title="{{$subCategory->name}}" class="card-img" loading="lazy" decoding="async">
+                            <img src="{{ \App\Support\CardImage::card($provImgSrc) }}" alt="Imagen de {{$subCategory->name}}" title="{{$subCategory->name}}" class="card-img" loading="lazy" decoding="async">
                         </div>
                         <div class="card-footer">
                             <h2 class="h5 card-title fw-normal" title="{{$subCategory->name}}">{{$subCategory->name}}</h2>
