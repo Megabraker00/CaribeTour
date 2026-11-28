@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Status;
+use App\Support\RichHtml;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -95,6 +96,10 @@ class BlogController extends Controller
      */
     private function validatedBlog(Request $request, ?Blog $blog = null): array
     {
+        $request->merge([
+            'content' => RichHtml::clean($request->input('content')),
+        ]);
+
         if (!$request->filled('slug') && $request->filled('name')) {
             $request->merge(['slug' => Str::slug($request->string('name'))]);
         }

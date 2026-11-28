@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Support\Countries;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -21,7 +22,7 @@ class UpdatePassengerRequest extends FormRequest
             'name' => 'required|string|max:100',
             'last_name' => 'required|string|max:100',
             'dni_passport' => 'required|string|max:20',
-            'nationality' => 'required|string|max:20',
+            'nationality' => 'required|string|max:'.Countries::MAX_LENGTH,
             'gender' => ['required', Rule::in(['male', 'female'])],
             'date_of_birth' => 'required|date|before:today',
         ];

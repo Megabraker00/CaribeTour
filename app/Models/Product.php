@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use App\Models\Concerns\BelongsToStatus;
 use App\Models\Concerns\ReadsPlainMetaDescription;
+use App\Support\RichHtml;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Product extends Model
@@ -163,7 +164,12 @@ class Product extends Model
 
     public function getMetaAttribute()
     {
-        return $this->metaData?->meta_data ?? [];
+        $meta = $this->metaData?->meta_data ?? [];
+        if (is_array($meta) && isset($meta['description']) && is_string($meta['description'])) {
+            $meta['description'] = RichHtml::clean($meta['description']);
+        }
+
+        return $meta;
     }
 
     public function stars()

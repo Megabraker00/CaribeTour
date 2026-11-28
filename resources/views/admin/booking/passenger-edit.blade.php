@@ -68,8 +68,8 @@
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="nationality">Nacionalidad <span class="text-danger">*</span></label>
-                            <input type="text" name="nationality" id="nationality" maxlength="20"
+                            <label for="nationality">País de nacionalidad <span class="text-danger">*</span></label>
+                            <input type="text" name="nationality" id="nationality" maxlength="{{ \App\Support\Countries::MAX_LENGTH }}" list="nationalities" autocomplete="off"
                                 class="form-control @error('nationality') is-invalid @enderror"
                                 value="{{ old('nationality', $passenger->nationality) }}" required>
                             @error('nationality')
@@ -106,6 +106,7 @@
                     </div>
                 </div>
 
+                @include('partials.nationalities')
                 <button type="submit" class="btn btn-primary">Guardar cambios</button>
             </form>
         </div>

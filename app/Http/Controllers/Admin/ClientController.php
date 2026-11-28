@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Models\Client;
 use App\Models\Status;
+use App\Support\Countries;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -40,7 +41,7 @@ class ClientController extends Controller
             'phone' => 'nullable|string|max:30',
             'date_of_birth' => 'nullable|date',
             'dni_passport' => 'required|string|max:20',
-            'nationality' => 'nullable|string|max:20',
+            'nationality' => 'nullable|string|max:'.Countries::MAX_LENGTH,
             'status_id' => 'required|exists:statuses,id',
         ]);
 

@@ -15,7 +15,7 @@ Prioridad 2 — operar el día a día
 - [x] Rate limit en login, registro, /reserva/consulta y creación de reserva.
 - Sentry (o similar) y alerta si falla el webhook de Stripe.
 - Factura con datos fiscales de la agencia (NIF, razón social, domicilio) y dirección del cliente.
-- Revisar todos los aspectos de seguridad de todos los formularios (buscador de reserva, reserva, admin, CRUD admin, etc)
+- [x] Revisar todos los aspectos de seguridad de todos los formularios (buscador de reserva, reserva, admin, CRUD admin, etc)
 
 Prioridad 3 — legal (España / UE)
 - Aviso de privacidad, cookies y consentimiento (DNI, email, fecha de nacimiento de pasajeros).
@@ -24,7 +24,7 @@ Prioridad 3 — legal (España / UE)
 Prioridad 4 — producto / UX (puede esperar)
 - [x] que cuando se guarde un nuevo registro (tour, proveedor, user, etc) mostrar un mensaje de exito y que desaparezca a lo pocos segundos.
 - [x] crear el CRUD para blog post
-- en el formulario de reservas, en el campo de nacionalidad poner un listado (datalist) de todos los paises para que muestre sugerencias y se vaya autocompletando
+- [x] en el formulario de reservas, en el campo de nacionalidad poner un listado (datalist) de todos los paises para que muestre sugerencias y se vaya autocompletando
 - [x] hacer el apartado de perfil de usuario en el admin
 - detro de una reserva, el campo "notas internas" el comentario se queda guardado el el mismo campo, a lo mejor sería bueno de deshabilitar el campo o ponerlo read only y cuando se haga clic encima entonces habilitarlo de nuevo.
 - Galería más rica; Vite; itinerario distinto por hotel/seguro; venta pública de no-tours.
