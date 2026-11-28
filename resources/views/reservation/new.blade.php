@@ -141,8 +141,9 @@
                                 @enderror
                             </div>
                             <div class="col-md-12 col-lg-6 mb-3">
-                                <label for="customer_nationality" class="form-label">Nacionalidad</label>
-                                <input type="text" class="form-control @error('customer_nationality') is-invalid @enderror" id="customer_nationality" name="customer_nationality" required value="{{ old('customer_nationality') }}" @error('customer_nationality') aria-invalid="true" aria-describedby="customer_nationality-error" @enderror>
+                                <label for="customer_nationality" class="form-label">País de nacionalidad</label>
+                                <input type="text" class="form-control @error('customer_nationality') is-invalid @enderror" id="customer_nationality" name="customer_nationality" list="nationalities" maxlength="{{ \App\Support\Countries::MAX_LENGTH }}" autocomplete="off" required value="{{ old('customer_nationality') }}" @error('customer_nationality') aria-invalid="true" aria-describedby="customer_nationality-error" @enderror>
+                                <div class="form-text">Escribe para ver sugerencias. Puedes indicar otro valor.</div>
                                 @error('customer_nationality')
                                     <div id="customer_nationality-error" class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -204,8 +205,8 @@
                                             @enderror
                                         </div>
                                         <div class="col-md-12 col-lg-6 mb-3">
-                                            <label for="passengers[{{ $i }}][nationality]" class="form-label">Nacionalidad</label>
-                                            <input type="text" id="passengers[{{ $i }}][nationality]" name="passengers[{{ $i }}][nationality]" class="form-control @error('passengers.'.$i.'.nationality') is-invalid @enderror" required value="{{ old('passengers.'.$i.'.nationality') }}" @error('passengers.'.$i.'.nationality') aria-invalid="true" aria-describedby="passengers[{{ $i }}][nationality]-error" @enderror>
+                                            <label for="passengers[{{ $i }}][nationality]" class="form-label">País de nacionalidad</label>
+                                            <input type="text" id="passengers[{{ $i }}][nationality]" name="passengers[{{ $i }}][nationality]" class="form-control @error('passengers.'.$i.'.nationality') is-invalid @enderror" list="nationalities" maxlength="{{ \App\Support\Countries::MAX_LENGTH }}" autocomplete="off" required value="{{ old('passengers.'.$i.'.nationality') }}" @error('passengers.'.$i.'.nationality') aria-invalid="true" aria-describedby="passengers[{{ $i }}][nationality]-error" @enderror>
                                             @error('passengers.'.$i.'.nationality')
                                                 <div id="passengers[{{ $i }}][nationality]-error" class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -251,6 +252,8 @@
                         <label for="notes" class="form-label">Observaciones adicionales (Alergias, peticiones especiales...)</label>
                         <textarea class="form-control" id="notes" name="notes" rows="3">{{ old('notes') }}</textarea>
                     </div>
+
+                    @include('partials.nationalities')
 
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-success btn-lg" id="confirm-reservation" @disabled($quantity < 1)>Confirmar y proceder al pago</button>

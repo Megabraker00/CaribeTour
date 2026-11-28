@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Countries;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -31,14 +32,14 @@ class StoreReservationRequest extends FormRequest
             'quantity' => 'required|integer|min:1|max:20',
             'customer_name' => 'required|string|max:100',
             'customer_last_name' => 'required|string|max:100',
-            'customer_nationality' => 'required|string|max:20',
+            'customer_nationality' => 'required|string|max:'.Countries::MAX_LENGTH,
             'customer_document' => 'required|string|max:20',
             'customer_email' => 'required|email|max:150',
             'customer_phone' => 'required|string|max:30',
             'passengers' => 'required|array|size:'.$this->integer('quantity'),
             'passengers.*.first_name' => 'required|string|max:100',
             'passengers.*.last_name' => 'required|string|max:100',
-            'passengers.*.nationality' => 'required|string|max:20',
+            'passengers.*.nationality' => 'required|string|max:'.Countries::MAX_LENGTH,
             'passengers.*.document' => 'required|string|max:20',
             'passengers.*.gender' => 'required|in:male,female',
             'passengers.*.birth_date' => 'required|date|before:today',

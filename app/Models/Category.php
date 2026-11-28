@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  */
 use App\Models\Concerns\BelongsToStatus;
 use App\Models\Concerns\ReadsPlainMetaDescription;
+use App\Support\RichHtml;
 
 class Category extends Model
 {
@@ -94,8 +95,15 @@ class Category extends Model
     public function getMetaAttribute(): array
     {
         $meta = $this->metaData?->meta_data;
+        if (!is_array($meta)) {
+            return [];
+        }
 
-        return is_array($meta) ? $meta : [];
+        if (isset($meta['description']) && is_string($meta['description'])) {
+            $meta['description'] = RichHtml::clean($meta['description']);
+        }
+
+        return $meta;
     }
 
     public function mainImage()

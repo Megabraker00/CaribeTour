@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Booking;
 use App\Models\Invoice;
+use App\Support\Countries;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -104,12 +105,6 @@ class InvoiceService
 
     private function billingCountry(?string $nationality): ?string
     {
-        if ($nationality === null) {
-            return null;
-        }
-
-        $code = strtoupper(trim($nationality));
-
-        return preg_match('/^[A-Z]{2}$/', $code) ? $code : null;
+        return Countries::code($nationality);
     }
 }

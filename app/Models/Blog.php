@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use App\Models\Concerns\BelongsToStatus;
+use App\Support\RichHtml;
 use Illuminate\Support\Str;
 
 class Blog extends Model
@@ -27,6 +28,16 @@ class Blog extends Model
         'author_instagram',
         'author_x',
     ];
+
+    public function getContentAttribute(?string $value): string
+    {
+        return RichHtml::clean($value);
+    }
+
+    public function setContentAttribute(?string $value): void
+    {
+        $this->attributes['content'] = RichHtml::clean($value);
+    }
 
     public function createdUser(): BelongsTo
     {

@@ -10,6 +10,7 @@ use App\Models\Status;
 use App\Models\Supplier;
 use App\Models\Terminal;
 use App\Support\ProductCatalog;
+use App\Support\RichHtml;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -96,7 +97,7 @@ class ProductController extends Controller
      */
     private function syncTourMetaFromRequest(Product $tour, Request $request): void
     {
-        $description = $request->input('meta_description', '');
+        $description = RichHtml::clean($request->input('meta_description', ''));
         $includesRaw = $request->input('meta_includes', '');
         $includes = array_values(array_filter(
             array_map('trim', preg_split('/\r\n|\r|\n/', (string) $includesRaw)),

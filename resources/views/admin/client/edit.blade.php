@@ -105,11 +105,12 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label for="nationality">Nacionalidad</label>
-                        <input type="text" name="nationality" id="nationality" class="form-control @error('nationality') is-invalid @enderror" value="{{ old('nationality', $client->nationality) }}" maxlength="20">
+                        <label for="nationality">País de nacionalidad</label>
+                        <input type="text" name="nationality" id="nationality" class="form-control @error('nationality') is-invalid @enderror" value="{{ old('nationality', $client->nationality) }}" maxlength="{{ \App\Support\Countries::MAX_LENGTH }}" list="nationalities" autocomplete="off">
                         @error('nationality')
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
+                        @include('partials.nationalities')
                     </div>
                 </div>
                 <div class="col-md-6">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Status;
+use App\Support\RichHtml;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -100,7 +101,7 @@ class CategoryController extends Controller
         if (!is_array($meta)) {
             $meta = [];
         }
-        $meta['description'] = $html;
+        $meta['description'] = RichHtml::clean($html);
 
         $category->metaData()->updateOrCreate([], ['meta_data' => $meta]);
     }

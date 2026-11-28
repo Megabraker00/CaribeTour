@@ -53,7 +53,11 @@ class ReservationFlowTest extends TestCase
             ->assertSee('autocomplete="section-titular email"', false)
             ->assertSee('autocomplete="section-titular tel"', false)
             ->assertSee('id="reservation-total"', false)
-            ->assertSee('aria-live="polite"', false);
+            ->assertSee('aria-live="polite"', false)
+            ->assertSee('list="nationalities"', false)
+            ->assertSee('Puedes indicar otro valor.', false)
+            ->assertSee('<option value="España">', false)
+            ->assertSee('<option value="República Dominicana">', false);
     }
 
     public function test_reservation_errors_stay_on_the_field(): void
