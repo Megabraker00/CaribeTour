@@ -256,6 +256,7 @@
                     @include('partials.nationalities')
 
                     <div class="d-grid gap-2">
+                        @include('partials.form-trap')
                         <button type="submit" class="btn btn-success btn-lg" id="confirm-reservation" @disabled($quantity < 1)>Confirmar y proceder al pago</button>
                     </div>
                 </form>

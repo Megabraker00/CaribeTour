@@ -16,6 +16,7 @@ Prioridad 2 — operar el día a día
 - Sentry (o similar) y alerta si falla el webhook de Stripe.
 - Factura con datos fiscales de la agencia (NIF, razón social, domicilio) y dirección del cliente.
 - [x] Revisar todos los aspectos de seguridad de todos los formularios (buscador de reserva, reserva, admin, CRUD admin, etc)
+- Incluir Cloudflare Turnstile en los formularios públicos (contacto, reserva, consulta de reserva y restablecer contraseña) cuando haya cuenta de Cloudflare.
 
 Prioridad 3 — legal (España / UE)
 - Aviso de privacidad, cookies y consentimiento (DNI, email, fecha de nacimiento de pasajeros).

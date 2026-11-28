@@ -27,6 +27,7 @@
                                 <div id="email-error" class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+                        @include('partials.form-trap')
                         <button type="submit" class="btn btn-primary">Consultar</button>
                     </div>
                 </form>

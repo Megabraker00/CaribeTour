@@ -52,7 +52,7 @@ Route::get('/blogs/{post}', function (string $post) {
 
 Route::get('/contacto', [ContactController::class, 'show'])->name('contacto');
 Route::post('/contacto', [ContactController::class, 'store'])
-    ->middleware('throttle:contact')
+    ->middleware(['throttle:contact', 'form.trap'])
     ->name('contacto.store');
 
 Route::get('/resultados', [DestinationController::class, 'results'])
@@ -74,13 +74,13 @@ Route::get('/galeria', function () {
 
 Route::get('/reserva/consulta', [BookingLookupController::class, 'show'])->name('reservation.lookup');
 Route::post('/reserva/consulta', [BookingLookupController::class, 'lookup'])
-    ->middleware('throttle:reservation-lookup')
+    ->middleware(['throttle:reservation-lookup', 'form.trap'])
     ->name('reservation.lookup.submit');
 
 Route::controller(ReservationController::class)->scopeBindings()->group(function () {
     Route::get("/reserva/{product:slug}/{itinerary}", 'create')->name('reservation.create');
     Route::post("/reserva/{product:slug}/{itinerary}", 'store')
-        ->middleware('throttle:reservation-store')
+        ->middleware(['throttle:reservation-store', 'form.trap'])
         ->name('reservation.store');
     Route::get("/reserva/{product:slug}/{itinerary}/pago", 'payment')->name('reservation.payment');
     Route::get("/reserva/{product:slug}/{itinerary}/pago/finalizar", 'paymentCallback')->name('reservation.payment.callback');
@@ -95,7 +95,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'login']);
     Route::get('/password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
     Route::post('/password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])
-        ->middleware('throttle:password-email')
+        ->middleware(['throttle:password-email', 'form.trap'])
         ->name('password.email');
     Route::get('/password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
     Route::post('/password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');

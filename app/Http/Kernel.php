@@ -65,5 +65,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'role.writable' => \App\Http\Middleware\EnsureWritableRole::class,
+        'form.trap' => \App\Http\Middleware\RejectFormTrap::class,
     ];
 }
