@@ -16,7 +16,7 @@
                     <div class="card mb-4">
                         <div class="card-body">
                             <a href="{{ route('blogs.show', $blog->slug) }}" class="text-decoration-none">
-                                <img src="{{ asset($blog->mainImage()?->path ?? 'images/i-love-bootstrap2.png') }}" width="100%" class="mb-4" alt="{{ $blog->mainImageAlt() }}" loading="lazy" decoding="async">
+                                <img src="{{ \App\Support\CardImage::card($blog->mainImage()?->path ?? 'images/i-love-bootstrap2.png') }}" width="100%" class="mb-4" alt="{{ $blog->mainImageAlt() }}" loading="lazy" decoding="async">
                             </a>
 
                             <a href="{{ route('blogs.show', $blog->slug) }}" class="text-decoration-none">

@@ -22,7 +22,7 @@
     <div class="bottom-shadow">
         <section class="container py-4">
             <div class="row">
-                <div class="col-md-4 mb-4" title="Explora el Mundo con CaribeTour" style="background-image: url('{{ asset('images/explora.jpg') }}'); background-repeat: no-repeat; background-size: contain; background-position: center;"></div>
+                <div class="col-md-4 mb-4" title="Explora el Mundo con CaribeTour" style="background-image: url('{{ \App\Support\CardImage::hero('images/explora.jpg') }}'); background-repeat: no-repeat; background-size: contain; background-position: center;"></div>
 
                 <div class="col-md-12 col-lg-8">
                     <h1 class="h3">Explora el mundo con CaribeTour</h1>
@@ -71,7 +71,7 @@
                     ]) }}" class="text-decoration-none">
                         <div class="card shadow zoom">
                             <div class="card-body">
-                                <img loading="lazy" src="{{ asset($tour->mainImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del {{$tour->name}}" title="{{$tour->name}}" class="img-aspect-4-3 card-img img-fluid">
+                                <img loading="lazy" src="{{ \App\Support\CardImage::card($tour->mainImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del {{$tour->name}}" title="{{$tour->name}}" class="img-aspect-4-3 card-img img-fluid">
                             </div>
                             <div class="card-footer">
                                 <h2 class="h5 card-title fw-normal" title="{{$tour->name}}">{{$tour->name}}</h2>
@@ -114,7 +114,7 @@
                     </a>
                     @if ($blog)
                         <div class="card">
-                            <img loading="lazy" src="{{ asset($blog->mainImage()?->path ?? 'images/image_15.jpg') }}" class="img-aspect-4-3 card-img img-fluid" alt="{{ $blog->mainImageAlt() }}">
+                            <img loading="lazy" src="{{ \App\Support\CardImage::card($blog->mainImage()?->path ?? 'images/image_15.jpg') }}" class="img-aspect-4-3 card-img img-fluid" alt="{{ $blog->mainImageAlt() }}">
                             <div class="card-body">
                                 <h3 class="h5 card-title fw-normal">{{ $blog->name }}</h3>
                                 <p class="card-text">{!! $blog->excerptHtml(140) !!}</p>
@@ -133,7 +133,7 @@
                     <div class="row">
                         <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
                             <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ asset('images/image_16.jpg') }}"
+                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_16.jpg') }}"
                                     class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Excursiones">
                                 <div class="card-body">
 
@@ -144,7 +144,7 @@
 
                         <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
                             <div class="card shadow  zoom-out">
-                                    <img loading="lazy" src="{{ asset('images/image_17.jpg') }}"
+                                    <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_17.jpg') }}"
                                         class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Excursiones">
                                 <div class="card-body">
 
@@ -155,7 +155,7 @@
 
                         <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
                             <div class="card shadow  zoom-out">
-                                <img loading="lazy" src="{{ asset('images/image_14.jpg') }}"
+                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_14.jpg') }}"
                                     class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Tocando el Cielo">
                                 <div class="card-body">
 
@@ -166,7 +166,7 @@
 
                         <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
                             <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ asset('images/image_9.jpg') }}"
+                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_9.jpg') }}"
                                     class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Excursion al Páramo">
                                 <div class="card-body">
 
@@ -177,7 +177,7 @@
 
                         <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
                             <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ asset('images/image_10.jpg') }}"
+                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_10.jpg') }}"
                                     class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Galopando por el Caribe">
                                 <div class="card-body">
 
@@ -189,7 +189,7 @@
                         <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
                             <a href="#" class="text-decoration-none">
                             <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ asset('images/image_11.jpg') }}"
+                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_11.jpg') }}"
                                     class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Tocando el Cielo">
                                 <div class="card-body">
 

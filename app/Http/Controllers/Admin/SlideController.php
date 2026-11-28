@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Slide;
+use App\Support\CardImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -336,6 +337,7 @@ class SlideController extends Controller
 
         File::move(public_path($pending['path']), $absoluteDir.'/'.$filename);
         $this->cropToSlideRatio($absoluteDir.'/'.$filename);
+        CardImage::writeDisplayCopies($relativeDir.'/'.$filename);
 
         return $relativeDir.'/'.$filename;
     }
@@ -376,6 +378,7 @@ class SlideController extends Controller
 
         $file->move($absoluteDir, $filename);
         $this->cropToSlideRatio($absoluteDir.'/'.$filename);
+        CardImage::writeDisplayCopies($relativeDir.'/'.$filename);
 
         return $relativeDir.'/'.$filename;
     }
@@ -480,6 +483,7 @@ class SlideController extends Controller
             return;
         }
 
+        CardImage::forget($path);
         $full = public_path($path);
         if (File::exists($full)) {
             File::delete($full);

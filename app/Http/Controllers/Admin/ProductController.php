@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\Status;
 use App\Models\Supplier;
 use App\Models\Terminal;
+use App\Support\CardImage;
 use App\Support\ProductCatalog;
 use App\Support\RichHtml;
 use Illuminate\Http\Request;
@@ -177,6 +178,7 @@ class ProductController extends Controller
             $file->move($absoluteDir, $filename);
 
             $relativePath = $relativeDir.'/'.$filename;
+            CardImage::writeDisplayCopies($relativePath);
             $isMain = !$hasMain && !$mainAssignedInBatch;
 
             $tour->images()->create([
@@ -218,6 +220,7 @@ class ProductController extends Controller
         $wasMain = (bool) $image->is_main;
         $publicPath = public_path($image->path);
 
+        CardImage::forget($image->path);
         if ($image->path && File::exists($publicPath)) {
             File::delete($publicPath);
         }

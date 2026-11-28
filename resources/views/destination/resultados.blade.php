@@ -42,7 +42,7 @@
                             <a href="{{ $tourUrl }}">
                                 <div class="card">
                                     <div class="card-body">
-                                        <img src="{{ asset($tourImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del tour {{ $tour->name }}" loading="lazy" decoding="async" title="{{ $tour->name }}" class="card-img img-aspect-16-9">
+                                        <img src="{{ \App\Support\CardImage::card($tourImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del tour {{ $tour->name }}" loading="lazy" decoding="async" title="{{ $tour->name }}" class="card-img img-aspect-16-9">
                                     </div>
                                 </div>
                             </a>

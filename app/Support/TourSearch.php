@@ -20,6 +20,14 @@ final class TourSearch
      */
     public static function provinces(): Collection
     {
+        return PublicCatalogCache::remember('search.provinces', fn () => self::provincesFromDatabase());
+    }
+
+    /**
+     * @return Collection<string, Collection<int, Category>>
+     */
+    private static function provincesFromDatabase(): Collection
+    {
         return Category::query()
             ->publiclyAvailable()
             ->whereNotNull('parent_id')
@@ -41,6 +49,14 @@ final class TourSearch
      * @return array{loose: Collection<int, Terminal>, groups: Collection<string, Collection<int, Terminal>>}
      */
     public static function origins(): array
+    {
+        return PublicCatalogCache::remember('search.origins', fn () => self::originsFromDatabase());
+    }
+
+    /**
+     * @return array{loose: Collection<int, Terminal>, groups: Collection<string, Collection<int, Terminal>>}
+     */
+    private static function originsFromDatabase(): array
     {
         $terminals = Terminal::query()
             ->with('parentTerminal')

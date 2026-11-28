@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Status;
+use App\Support\CardImage;
 use App\Support\RichHtml;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -130,6 +131,7 @@ class CategoryController extends Controller
 
         foreach ($category->images()->get() as $img) {
             if ($img->path) {
+                CardImage::forget($img->path);
                 $full = public_path($img->path);
                 if (File::exists($full)) {
                     File::delete($full);
@@ -156,6 +158,7 @@ class CategoryController extends Controller
         $file->move($absoluteDir, $filename);
 
         $relativePath = $relativeDir.'/'.$filename;
+        CardImage::writeDisplayCopies($relativePath);
         $uploadedBy = auth()->id() ?? 1;
 
         $category->images()->create([

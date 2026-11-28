@@ -19,7 +19,7 @@
                 <a href="{{ route('destinos.pais', $category->slug) }}" class="text-decoration-none">
                     <div class="card shadow zoom">
                         <div class="card-body">
-                            <img src="{{ asset($countryImgSrc) }}" alt="Imagen de {{$category->name}}" title="{{$category->name}}" class="card-img" loading="lazy" decoding="async">
+                            <img src="{{ \App\Support\CardImage::card($countryImgSrc) }}" alt="Imagen de {{$category->name}}" title="{{$category->name}}" class="card-img" loading="lazy" decoding="async">
                         </div>
                         <div class="card-footer">
                             <h2 class="h5 card-title fw-normal" title="{{$category->name}}"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>{{$category->name}}</h2>

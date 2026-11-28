@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 
@@ -26,7 +27,26 @@ final class RichHtml
             return '';
         }
 
-        return self::sanitizer()->sanitize($html);
+        $sanitize = static fn (): string => self::sanitizer()->sanitize($html);
+
+        try {
+            if (self::cacheAvailable()) {
+                return Cache::remember('rich-html.v1.'.hash('sha256', $html), now()->addDay(), $sanitize);
+            }
+        } catch (\Throwable) {
+            // Sin la aplicación (tests unitarios) se filtra igual, solo que sin guardar el resultado.
+        }
+
+        return $sanitize();
+    }
+
+    private static function cacheAvailable(): bool
+    {
+        try {
+            return app()->bound('cache');
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     private static function sanitizer(): HtmlSanitizer
