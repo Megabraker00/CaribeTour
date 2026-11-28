@@ -65,6 +65,7 @@
                         @enderror
                     </div>
 
+                    @include('partials.form-trap')
                     <button type="submit" class="btn btn-primary">Enviar</button>
                 </form>
             </div>
