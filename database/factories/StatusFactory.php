@@ -7,6 +7,7 @@ use App\Models\Booking;
 use App\Models\Category;
 use App\Models\Client;
 use App\Models\Employee;
+use App\Models\Legal;
 use App\Models\Payment;
 use App\Models\Position;
 use App\Models\Product;
@@ -102,6 +103,14 @@ class StatusFactory extends Factory
         return $this->sequence(
             ['id' => 60, 'slug' => Status::BLOG_PUBLISHED, 'name' => 'Publicado', 'statusable' => Blog::class, 'is_system' => true],
             ['id' => 61, 'slug' => Status::BLOG_DRAFT, 'name' => 'Borrador', 'statusable' => Blog::class, 'is_system' => true],
+        );
+    }
+
+    public function forLegal(): static
+    {
+        return $this->sequence(
+            ['id' => 90, 'slug' => Status::LEGAL_PUBLISHED, 'name' => 'Publicado', 'statusable' => Legal::class, 'is_system' => true],
+            ['id' => 91, 'slug' => Status::LEGAL_DRAFT, 'name' => 'Borrador', 'statusable' => Legal::class, 'is_system' => true],
         );
     }
 

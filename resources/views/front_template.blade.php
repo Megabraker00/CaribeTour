@@ -319,7 +319,7 @@
         <div class="container">
             <div class="row"><span>CaribeTour.es © 2024 - Todos los derechos reservados.</span></div>
             <div>
-                <a href="#" title="Condiciones de uso">Condiciones de uso</a> | <a href="#" title="Aviso Legal">Aviso Legal</a> | <a href="#" title="Política de Privacidad">Política de Privacidad</a> | <a href="#" title="Uso de Cookies">Uso de Cookies</a> | <a href="{{ route('reservation.lookup') }}" title="Consultar reserva">Consultar reserva</a>
+                <a href="{{ route('legal.show', 'condiciones-de-uso') }}" title="Condiciones de uso">Condiciones de uso</a> | <a href="{{ route('legal.show', 'aviso-legal') }}" title="Aviso Legal">Aviso Legal</a> | <a href="{{ route('legal.show', 'politica-de-privacidad') }}" title="Política de Privacidad">Política de Privacidad</a> | <a href="{{ route('legal.show', 'uso-de-cookies') }}" title="Uso de Cookies">Uso de Cookies</a> | <a href="{{ route('reservation.lookup') }}" title="Consultar reserva">Consultar reserva</a>
             </div>
         </div>
     </footer>

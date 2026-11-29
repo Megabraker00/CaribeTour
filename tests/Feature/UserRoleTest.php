@@ -76,6 +76,7 @@ class UserRoleTest extends TestCase
             'admin/facturas',
             'admin/pagos',
             'admin/blogs',
+            'admin/legal',
             'fa-suitcase',
             'fa-cog',
         ] as $marker) {

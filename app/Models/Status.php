@@ -53,6 +53,9 @@ class Status extends Model
     public const BLOG_PUBLISHED = 'published';
     public const BLOG_DRAFT = 'draft';
 
+    public const LEGAL_PUBLISHED = 'published';
+    public const LEGAL_DRAFT = 'draft';
+
     public const EMPLOYEE_ACTIVE = 'active';
     public const EMPLOYEE_INACTIVE = 'inactive';
 

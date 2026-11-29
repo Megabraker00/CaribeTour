@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\Category;
+use App\Models\Legal;
 use App\Models\Product;
 use App\Models\Status;
 use DateTimeInterface;
@@ -45,6 +46,7 @@ class SitemapController extends Controller
             route('destinos'),
             route('servicios'),
             route('blogs'),
+            route('legal'),
             route('contacto'),
             route('galeria'),
         ] as $loc) {
@@ -120,6 +122,15 @@ class SitemapController extends Controller
 
         foreach ($posts as $post) {
             $urls[] = $this->entry(route('blogs.show', ['post' => $post->slug]), $post->updated_at);
+        }
+
+        $documents = Legal::query()
+            ->whereStatusSlug(Status::LEGAL_PUBLISHED)
+            ->orderBy('slug')
+            ->get();
+
+        foreach ($documents as $document) {
+            $urls[] = $this->entry(route('legal.show', $document), $document->updated_at);
         }
 
         return $urls;

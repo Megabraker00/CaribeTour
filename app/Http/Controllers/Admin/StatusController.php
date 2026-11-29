@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Client;
 use App\Models\Comment;
 use App\Models\Employee;
+use App\Models\Legal;
 use App\Models\Passenger;
 use App\Models\Payment;
 use App\Models\Position;
@@ -39,6 +40,7 @@ class StatusController extends Controller
             Category::class => 'Categoría',
             Supplier::class => 'Proveedor',
             Blog::class => 'Blog',
+            Legal::class => 'Legal',
             Passenger::class => 'Pasajero',
             Employee::class => 'Empleado',
             Comment::class => 'Comentario',
