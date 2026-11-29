@@ -5,6 +5,13 @@ Hola {{ $booking->client?->name }},
 
 Tu reserva **{{ $booking->external_ref }}** se ha pagado correctamente.
 
+@php
+    $reservedProduct = $booking->itineraries->first()?->product;
+@endphp
+@if ($reservedProduct)
+- Tipo: {{ $reservedProduct->kindLabel() }}
+- Producto: {{ $reservedProduct->name }}
+@endif
 - Total: {{ $booking->formattedPassengersTotal() }} {{ $booking->currency }}
 - Pasajeros: {{ $booking->passengers->count() }}
 

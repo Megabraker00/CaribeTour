@@ -24,6 +24,7 @@
                             <h5 class="card-title" title="{{$product->name}}">{{$product->name}}</h5>
                             <div class="card-subtitle mb-2 text-muted" title="Resumen">
                                 <ul class="tour-info">
+                                    @include('reservation.partials.kind', ['product' => $product])
                                     <li title="{{ $product->starsLabel() }}"><i class="bi bi-trophy-fill" aria-hidden="true"></i><strong>Categoría:</strong>
                                         @if ($product->stars() > 0)
                                             <span class="star-{{ $product->stars() }} fs-6" role="img" aria-label="{{ $product->starsLabel() }}"></span>

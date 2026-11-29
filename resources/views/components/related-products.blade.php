@@ -9,13 +9,7 @@
             @php
                 $relatedImage = $related->images->first(fn ($image) => (bool) $image->is_main) ?? $related->images->first();
                 $relatedPrice = $related->cheapestItinerary();
-                $relatedUrl = $related->type?->slug === \App\Models\Type::TOUR
-                    ? route('destinos.tour', [
-                        'country' => $related->category?->parentCategory?->slug,
-                        'province' => $related->category?->slug,
-                        'tour' => $related->slug,
-                    ])
-                    : route('servicios.detalle', $related->slug);
+                $relatedUrl = $related->publicHref() ?? route('inicio');
             @endphp
             <div class="col-md-6 col-lg-4 col-xl-3 mb-4">
                 <a href="{{ $relatedUrl }}" class="text-decoration-none">

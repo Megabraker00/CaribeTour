@@ -6,7 +6,6 @@ use App\Http\Requests\StoreReservationRequest;
 use App\Models\Itinerary;
 use App\Models\Product;
 use App\Models\Status;
-use App\Models\Type;
 use App\Services\ReservationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -126,18 +125,7 @@ class ReservationController extends Controller
 
     private function publicTourUrl(Product $product): ?string
     {
-        $country = $product->category?->parentCategory?->slug;
-        $province = $product->category?->slug;
-
-        if ($product->type?->slug !== Type::TOUR || $country === null || $province === null) {
-            return null;
-        }
-
-        return route('destinos.tour', [
-            'country' => $country,
-            'province' => $province,
-            'tour' => $product->slug,
-        ]);
+        return $product->publicHref();
     }
 
     private function summaryData(Product $product, Itinerary $itinerary, string $productKey): array

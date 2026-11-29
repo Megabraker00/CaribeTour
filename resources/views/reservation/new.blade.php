@@ -32,6 +32,7 @@
                             <div class="card-subtitle mb-2 text-muted" title="Resumen">
 
                                 <ul class="tour-info">
+                                    @include('reservation.partials.kind', ['product' => $tour])
                                     <li title="{{ $tour->starsLabel() }}"><i class="bi bi-trophy-fill" aria-hidden="true"></i><strong>Categoría:</strong>
                                         @if ($tour->stars() > 0)
                                             <span class="star-{{ $tour->stars() }} fs-6" role="img" aria-label="{{ $tour->starsLabel() }}"></span>

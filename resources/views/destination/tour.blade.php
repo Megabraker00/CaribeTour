@@ -71,6 +71,7 @@
                 <hr>
 
                 <ul class="tour-info">
+                    @include('reservation.partials.kind', ['product' => $tour])
                     <li title="{{ $tour->starsLabel() }}"><i class="bi bi-trophy-fill" aria-hidden="true"></i><strong>Categoría:</strong>
                         @if ($tour->stars() > 0)
                             <span class="star-{{ $tour->stars() }} fs-6" role="img" aria-label="{{ $tour->starsLabel() }}"></span>
@@ -103,7 +104,7 @@
                     @if ($firstDate)
                         <a href="{{ route('reservation.create', ['product' => $tour->slug, 'itinerary' => $firstDate->id]) }}" class="btn btn-primary me-2">Reservar Fechas</a>
                     @endif
-                    <a href="{{ route('contacto', ['tour' => $tour->slug]) }}#name" class="btn btn-secondary" title="Realizar una consulta sobre este tour">Consultar</a>
+                    <a href="{{ route('contacto', ['tour' => $tour->slug]) }}#name" class="btn btn-secondary" title="Realizar una consulta sobre {{ $tour->name }}">Consultar</a>
                 </div>
             </div>
             <!-- /description -->

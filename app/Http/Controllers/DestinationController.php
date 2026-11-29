@@ -19,7 +19,7 @@ class DestinationController extends Controller
                 ->whereNull('parent_id')
                 ->publiclyAvailable()
                 ->whereHas('subCategories.products', function ($products) {
-                    $products->publicVisibleTour();
+                    $products->publicVisibleBookable();
                 })
                 ->with(['images'])
                 ->get();
@@ -57,7 +57,7 @@ class DestinationController extends Controller
                 ->subCategories()
                 ->publiclyAvailable()
                 ->whereHas('products', function ($q) {
-                    $q->publicVisibleTour();
+                    $q->publicVisibleBookable();
                 })
                 ->with(['images'])
                 ->orderBy('name')
@@ -68,7 +68,7 @@ class DestinationController extends Controller
                 'prices' => $this->formattedLowestPrices($subCategories->pluck('id')),
                 'metaDescription' => $this->publishedDescription(
                     $parentCategory,
-                    'Tours y provincias en '.$parentCategory->name.'. Compara salidas y el precio por persona.'
+                    'Tours, excursiones y provincias en '.$parentCategory->name.'. Compara salidas y el precio por persona.'
                 ),
                 'ogImage' => $this->openGraphImage(
                     $parentCategory,
@@ -120,8 +120,9 @@ class DestinationController extends Controller
 
         $page = PublicCatalogCache::remember('province.'.$subCategory->id.'.page.'.$pageNumber, function () use ($subCategory, $parentCategory) {
             $tours = $subCategory->products()
-                ->publicVisibleTour()
-                ->with(['images', 'category.parentCategory'])
+                ->publicVisibleBookable()
+                ->with(['images', 'type', 'category.parentCategory'])
+                ->orderBy('name')
                 ->paginate(4);
 
             return [
@@ -129,7 +130,7 @@ class DestinationController extends Controller
                 'categories_search' => Category::query()->publiclyAvailable()->whereNotNull('parent_id')->get(),
                 'metaDescription' => $this->publishedDescription(
                     $subCategory,
-                    'Tours en '.$subCategory->name.', '.$parentCategory->name.'. Consulta fechas y el precio por persona.'
+                    'Tours y excursiones en '.$subCategory->name.', '.$parentCategory->name.'. Consulta fechas y el precio por persona.'
                 ),
                 'ogImage' => $this->openGraphImage($subCategory, $tours->first()),
             ];
@@ -177,7 +178,7 @@ class DestinationController extends Controller
         $tourModel = Product::query()
             ->where('slug', $tour)
             ->where('category_id', $subCategory->id)
-            ->with(['metaData', 'images'])
+            ->with(['metaData', 'images', 'type'])
             ->with(['itineraries' => function ($query) {
                 $query->where('available_stock', '>', 0)
                     ->withBookableDeparture()
@@ -191,7 +192,7 @@ class DestinationController extends Controller
             abort(404);
         }
 
-        if (!Product::query()->whereKey($tourModel->id)->publicVisibleTour()->exists()) {
+        if (!Product::query()->whereKey($tourModel->id)->publicVisibleBookable()->exists()) {
             return view('unavailable');
         }
 
@@ -265,7 +266,7 @@ class DestinationController extends Controller
         }
 
         return Product::query()
-            ->publicVisibleTour()
+            ->publicVisibleBookable()
             ->whereIn('category_id', $ids)
             ->with('images')
             ->orderBy('id')

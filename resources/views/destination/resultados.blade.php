@@ -1,6 +1,6 @@
 @extends('front_template')
 @section('title', 'Resultados de búsqueda')
-@section('description', 'Tours disponibles según destino, origen y fecha de salida.')
+@section('description', 'Tours y excursiones disponibles según destino, origen y fecha de salida.')
 @section('robots', 'noindex, follow')
 
 @section('content')
@@ -32,6 +32,7 @@
                         $province = $tour->category;
                         $countrySlug = $province?->parentCategory?->slug;
                         $tourImage = $tour->images->first(fn ($image) => (bool) $image->is_main) ?? $tour->images->first();
+                        $kindLabel = $tour->kindLabel();
                         $tourUrl = ($countrySlug && $province)
                             ? route('destinos.tour', ['country' => $countrySlug, 'province' => $province->slug, 'tour' => $tour->slug])
                             : route('inicio');
@@ -42,7 +43,7 @@
                             <a href="{{ $tourUrl }}">
                                 <div class="card">
                                     <div class="card-body">
-                                        <img src="{{ \App\Support\CardImage::card($tourImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen del tour {{ $tour->name }}" loading="lazy" decoding="async" title="{{ $tour->name }}" class="card-img img-aspect-16-9">
+                                        <img src="{{ \App\Support\CardImage::card($tourImage?->path ?? 'images/image_12.jpg') }}" alt="Imagen de {{ $tour->name }}" loading="lazy" decoding="async" title="{{ $tour->name }}" class="card-img img-aspect-16-9">
                                     </div>
                                 </div>
                             </a>
@@ -54,6 +55,7 @@
                             </a>
 
                             <ul class="tour-info">
+                                <li><i class="bi bi-signpost-2-fill" aria-hidden="true"></i><strong>Tipo:</strong> {{ $kindLabel }}</li>
                                 <li title="{{ $tour->starsLabel() }}"><i class="bi bi-trophy-fill" aria-hidden="true"></i><strong>Categoría:</strong>
                                     @if ($tour->stars() > 0)
                                         <span class="star-{{ $tour->stars() }} fs-6" role="img" aria-label="{{ $tour->starsLabel() }}"></span>
@@ -84,7 +86,7 @@
 
                             <div class="mt-4">
                                 <a title="Ver fechas disponibles para {{ $tour->name }}" href="{{ $tourUrl }}" class="btn btn-primary me-2">Ver Fechas</a>
-                                <a href="{{ route('contacto', ['tour' => $tour->slug]) }}#name" class="btn btn-secondary" title="Realizar una consulta sobre este tour">Consultar</a>
+                                <a href="{{ route('contacto', ['tour' => $tour->slug]) }}#name" class="btn btn-secondary" title="Realizar una consulta sobre {{ $tour->name }}">Consultar</a>
                             </div>
                         </div>
                     </div>

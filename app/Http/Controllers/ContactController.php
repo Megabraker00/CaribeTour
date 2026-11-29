@@ -62,6 +62,6 @@ class ContactController extends Controller
             return null;
         }
 
-        return Product::query()->publicVisibleTour()->where('slug', $slug)->first();
+        return Product::query()->publicVisibleBookable()->where('slug', $slug)->first();
     }
 }
