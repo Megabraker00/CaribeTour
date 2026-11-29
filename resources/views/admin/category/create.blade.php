@@ -18,6 +18,7 @@
         }
     </style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pell@1.0.6/dist/pell.min.css" crossorigin="anonymous">
+    @include('admin.partials.pell-toolbar')
 @endsection
 
 @section('content_header')
@@ -139,16 +140,7 @@
                 },
                 defaultParagraphSeparator: 'p',
                 actions: [
-                    'bold',
-                    'italic',
-                    'underline',
-                    'heading2',
-                    'paragraph',
-                    'quote',
-                    'line',
-                    'olist',
-                    'ulist',
-                    'link',
+                    @include('admin.partials.pell-actions')
                 ],
             });
             editor.content.innerHTML = ta.value || '';
