@@ -346,6 +346,11 @@ return [
             'icon' => 'fas fa-fw fa-newspaper',
         ],
         [
+            'text' => 'Legal',
+            'url' => 'admin/legal',
+            'icon' => 'fas fa-fw fa-balance-scale',
+        ],
+        [
             'text' => 'Diapositivas',
             'url' => 'admin/diapositivas',
             'icon' => 'fas fa-fw fa-images',

@@ -5,6 +5,7 @@ use App\Http\Controllers\BookingLookupController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
@@ -49,6 +50,9 @@ Route::permanentRedirect('/blogs', '/blog');
 Route::get('/blogs/{post}', function (string $post) {
     return redirect()->route('blogs.show', ['post' => $post], 301);
 });
+
+Route::get('/legal', [LegalController::class, 'index'])->name('legal');
+Route::get('/legal/{legal:slug}', [LegalController::class, 'show'])->name('legal.show');
 
 Route::get('/contacto', [ContactController::class, 'show'])->name('contacto');
 Route::post('/contacto', [ContactController::class, 'store'])

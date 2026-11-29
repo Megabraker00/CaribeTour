@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\ItineraryPriceController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ReservationController;
 use App\Http\Controllers\Admin\InvoiceController;
+use App\Http\Controllers\Admin\LegalController;
 use App\Http\Controllers\Admin\StatusController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\TerminalController;
@@ -120,6 +121,8 @@ Route::resource('categories', CategoryController::class)->only([
 ]);
 
 Route::resource('blogs', BlogController::class)->names('admin.blogs');
+
+Route::resource('legal', LegalController::class)->names('admin.legal');
 
 Route::resource('diapositivas', SlideController::class)
     ->parameters(['diapositivas' => 'slide'])

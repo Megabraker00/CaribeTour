@@ -8,6 +8,7 @@ use App\Models\Booking;
 use App\Models\Client;
 use App\Models\ContactMessage;
 use App\Models\Invoice;
+use App\Models\Legal;
 use App\Models\Itinerary;
 use App\Models\Product;
 use App\Models\Status;
@@ -140,6 +141,35 @@ class DatatableController extends Controller
             })
             ->addColumn('author', function (Blog $blog) {
                 return $blog->createdUser->name ?? '—';
+            })
+            ->filterColumn('status_name', function ($query, $keyword) {
+                $query->whereHas('statusRecord', function ($q) use ($keyword) {
+                    $q->where('name', 'like', "%{$keyword}%");
+                });
+            })
+            ->filterColumn('author', function ($query, $keyword) {
+                $query->whereHas('createdUser', function ($q) use ($keyword) {
+                    $q->where('name', 'like', "%{$keyword}%")
+                        ->orWhere('email', 'like', "%{$keyword}%");
+                });
+            })
+            ->orderColumn('status_name', 'status_id $1')
+            ->orderColumn('author', 'created_user_id $1')
+            ->toJson();
+    }
+
+    public function legalDocuments()
+    {
+        $query = Legal::query()
+            ->with(['statusRecord', 'createdUser'])
+            ->select('legal.*');
+
+        return DataTables::eloquent($query)
+            ->addColumn('status_name', function (Legal $document) {
+                return $document->statusRecord->name ?? (string) $document->status_id;
+            })
+            ->addColumn('author', function (Legal $document) {
+                return $document->createdUser->name ?? '—';
             })
             ->filterColumn('status_name', function ($query, $keyword) {
                 $query->whereHas('statusRecord', function ($q) use ($keyword) {

@@ -30,6 +30,10 @@ class StatusSeeder extends Seeder
         Status::factory()->count(2)->forSupplier()->create();
         Status::factory()->count(2)->forBlog()->create();
 
+        if (!Status::query()->where('statusable', \App\Models\Legal::class)->where('slug', Status::LEGAL_PUBLISHED)->exists()) {
+            Status::factory()->count(2)->forLegal()->create();
+        }
+
         if (!Status::query()->where('statusable', \App\Models\Employee::class)->where('slug', Status::EMPLOYEE_ACTIVE)->exists()) {
             Status::factory()->count(2)->forEmployee()->create();
         }

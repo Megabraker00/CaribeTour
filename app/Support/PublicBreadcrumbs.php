@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Blog;
 use App\Models\Category;
+use App\Models\Legal;
 use App\Models\Product;
 
 final class PublicBreadcrumbs
@@ -22,6 +23,8 @@ final class PublicBreadcrumbs
             'destinos.tour' => self::tourTrail(),
             'blogs' => [self::crumb('Blog', route('blogs'))],
             'blogs.show' => self::blogTrail(),
+            'legal' => [self::crumb('Legal', route('legal'))],
+            'legal.show' => self::legalTrail(),
             'servicios' => [self::crumb('Servicios', route('servicios'))],
             'servicios.detalle' => self::serviceTrail(),
             'contacto' => [self::crumb('Contacto', route('contacto'))],
@@ -109,6 +112,23 @@ final class PublicBreadcrumbs
         return [
             self::crumb('Blog', route('blogs')),
             self::crumb($post?->name ?? self::label($slug), route('blogs.show', $slug)),
+        ];
+    }
+
+    /**
+     * @return list<array{name: string, url: string}>
+     */
+    private static function legalTrail(): array
+    {
+        $param = request()->route('legal');
+        $document = $param instanceof Legal
+            ? $param
+            : Legal::query()->where('slug', (string) $param)->first();
+        $slug = $document?->slug ?? (string) $param;
+
+        return [
+            self::crumb('Legal', route('legal')),
+            self::crumb($document?->name ?? self::label($slug), route('legal.show', $slug)),
         ];
     }
 
