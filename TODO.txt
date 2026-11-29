@@ -51,3 +51,7 @@ Prioridad 4 — producto / UX (puede esperar)
 - al pasar el cursor, cualquier celda de una tabla se pone amarilla. Limitarlo a las celdas de precio
 - [x] incluir los botones de exportar csv, exportar json, imprimir en las tablas (datatable) del admin
 - hacer pruebas de rendimiento con miles o millones de registros en la base de datos para ver que tal responde la app
+- en el listado de provincia y en la búsqueda, filtrar por tipo Tour o Excursión
+- impedir que un tour y una excursión de la misma provincia compartan el slug, porque la URL pública no distingue el tipo
+- mostrar las condiciones de cancelación antes de pagar, en la ficha y en el recibo
+- un listado del día con las salidas, las plazas ocupadas y los pasajeros, exportable para el proveedor
