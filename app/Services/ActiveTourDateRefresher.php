@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 class ActiveTourDateRefresher
 {
     /**
-     * La primera salida de cada tour activo queda en hoy + 1 mes.
+     * La primera salida de cada tour o excursión activos queda en hoy + 1 mes.
      * El resto de tramos y salidas de ese tour se mueven los mismos días,
      * así que la duración y la distancia entre salidas no cambian.
      */
@@ -83,7 +83,7 @@ class ActiveTourDateRefresher
     {
         $tours = Product::query()
             ->whereStatusSlug(Status::PRODUCT_ACTIVE)
-            ->whereHas('type', static fn ($type) => $type->where('slug', Type::TOUR))
+            ->whereHas('type', static fn ($type) => $type->whereIn('slug', [Type::TOUR, Type::EXCURSION]))
             ->with(['itineraries.segments'])
             ->orderBy('id')
             ->get();

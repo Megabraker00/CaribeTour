@@ -72,7 +72,7 @@ class RefreshActiveTourDatesTest extends TestCase
         $this->assertSame('2026-03-02 08:00:00', $opening->fresh()->arrival_date->format('Y-m-d H:i:s'));
     }
 
-    public function test_inactive_tours_excursions_and_departures_already_on_the_horizon_stay_put(): void
+    public function test_inactive_tours_and_departures_already_on_the_horizon_stay_put(): void
     {
         $inactive = Product::factory()->tour()->create([
             'name' => 'Tour inactivo',
@@ -98,7 +98,8 @@ class RefreshActiveTourDatesTest extends TestCase
         $this->refresh();
 
         $this->assertSame('2026-11-01 08:00:00', $inactiveOpening->fresh()->departure_date->format('Y-m-d H:i:s'));
-        $this->assertSame('2026-11-01 08:00:00', $excursionOpening->fresh()->departure_date->format('Y-m-d H:i:s'));
+        $this->assertSame('2026-12-22 08:00:00', $excursionOpening->fresh()->departure_date->format('Y-m-d H:i:s'));
+        $this->assertSame('2026-12-22 12:00:00', $excursionOpening->fresh()->arrival_date->format('Y-m-d H:i:s'));
         $this->assertSame('2026-12-22 08:00:00', $readyOpening->fresh()->departure_date->format('Y-m-d H:i:s'));
         $this->assertSame('2027-02-01 08:00:00', $laterOpening->fresh()->departure_date->format('Y-m-d H:i:s'));
     }

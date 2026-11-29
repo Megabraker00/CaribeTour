@@ -15,12 +15,23 @@ class ServiceController extends Controller
     public function show(string $servicio)
     {
         $service = Product::query()
+            ->with(['type', 'category.parentCategory'])
             ->where('slug', $servicio)
-            ->whereHas('type', static fn ($type) => $type->where('slug', '!=', Type::TOUR))
             ->first();
 
-        if ($service === null) {
+        if ($service === null || $service->type?->slug === Type::TOUR) {
             abort(404);
+        }
+
+        if ($service->type?->slug === Type::EXCURSION) {
+            if (!Product::query()->whereKey($service->id)->publicVisibleExcursion()->exists()) {
+                return view('unavailable');
+            }
+
+            $href = $service->publicHref();
+            abort_if($href === null, 404);
+
+            return redirect()->to($href, 301);
         }
 
         $visible = Product::query()
@@ -32,7 +43,7 @@ class ServiceController extends Controller
             return view('unavailable');
         }
 
-        $service->load(['images', 'category.parentCategory', 'metaData', 'type']);
+        $service->load(['images', 'metaData']);
 
         return view('servicios.show', compact('service'));
     }

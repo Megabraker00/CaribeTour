@@ -87,8 +87,12 @@ class RelatedProductsTest extends TestCase
 
         $this->assertSame(['Excursión local'], $related->pluck('name')->all());
         $this->assertSame(
-            route('servicios.detalle', 'excursion-local'),
-            route('servicios.detalle', $related->first()->slug)
+            route('destinos.tour', [
+                'country' => 'colombia',
+                'province' => 'medellin',
+                'tour' => 'excursion-local',
+            ]),
+            $related->first()->publicHref()
         );
     }
 

@@ -72,7 +72,7 @@ class SeoMetaTest extends TestCase
         $this->get(route('destinos.provincia', ['country' => 'colombia', 'province' => 'medellin']))
             ->assertOk()
             ->assertSee('<title>Medellín, Colombia | CaribeTour.es</title>', false)
-            ->assertSee('content="Tours en Medellín, Colombia.', false);
+            ->assertSee('content="Tours y excursiones en Medellín, Colombia.', false);
 
         $this->get(route('destinos.tour', [
             'country' => 'colombia',
@@ -128,7 +128,7 @@ class SeoMetaTest extends TestCase
         $this->assertStringNotContainsString('<h5', $home);
         $this->assertStringNotContainsString('<h6', $home);
         $this->assertStringContainsString('<h2 class="h4 border-bottom mb-4 fw-normal">Excursiones</h2>', $home);
-        $this->assertStringContainsString('<h3 class="h6 card-subtitle mb-2 text-muted fw-normal">', $home);
+        $this->assertStringContainsString('No hay excursiones disponibles.', $home);
         $this->assertStringContainsString('Encuentra tu Destino', $home);
         $this->assertJsonLdInHead($home);
         $this->assertStringContainsString('"@type":"Organization"', $home);

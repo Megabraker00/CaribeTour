@@ -14,7 +14,7 @@ use Illuminate\Support\Collection;
 final class TourSearch
 {
     /**
-     * Provincias con algún tour visible, agrupadas por el nombre del país.
+     * Provincias con algún tour o excursión visible, agrupadas por el nombre del país.
      *
      * @return Collection<string, Collection<int, Category>>
      */
@@ -32,7 +32,7 @@ final class TourSearch
             ->publiclyAvailable()
             ->whereNotNull('parent_id')
             ->whereHas('products', function (Builder $products) {
-                $products->publicVisibleTour()
+                $products->publicVisibleBookable()
                     ->whereHas('itineraries', function (Builder $itineraries) {
                         $itineraries->forSearch(null, null);
                     });
@@ -132,13 +132,14 @@ final class TourSearch
     public static function products(?Category $province, ?Terminal $terminal, ?Carbon $from): Builder
     {
         return Product::query()
-            ->publicVisibleTour()
+            ->publicVisibleBookable()
             ->when($province, fn (Builder $query) => $query->where('category_id', $province->id))
             ->whereHas('itineraries', function (Builder $itineraries) use ($terminal, $from) {
                 $itineraries->forSearch($terminal?->id, $from);
             })
             ->with([
                 'images',
+                'type',
                 'category.parentCategory',
                 'itineraries' => function ($itineraries) use ($terminal, $from) {
                     $itineraries->forSearch($terminal?->id, $from)
@@ -171,7 +172,7 @@ final class TourSearch
                 ->select('itineraries.id')
                 ->bookableInStock()
                 ->whereHas('product', function (Builder $product) {
-                    $product->publicVisibleTour();
+                    $product->publicVisibleBookable();
                 }));
     }
 }

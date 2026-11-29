@@ -22,6 +22,7 @@
                             <h5 class="card-title" title="{{$product->name}}">{{$product->name}}</h5>
                             <div class="card-subtitle mb-2 text-muted" title="Resumen">
                                 <ul class="tour-info">
+                                    @include('reservation.partials.kind', ['product' => $product])
                                     <li title="{{ $product->starsLabel() }}"><i class="bi bi-trophy-fill" aria-hidden="true"></i><strong>Categoría:</strong>
                                         @if ($product->stars() > 0)
                                             <span class="star-{{ $product->stars() }} fs-6" role="img" aria-label="{{ $product->starsLabel() }}"></span>
@@ -91,6 +92,14 @@
                                 <div class="card-body">
                                     <p class="small text-muted">Aún tenemos guardados tus datos, pero la plaza no estará confirmada hasta que se complete el pago.</p>
                                     <ul class="list-unstyled mb-0">
+                                        <li class="mb-3 d-flex justify-content-between border-bottom pb-2">
+                                            <span class="text-muted">Tipo:</span>
+                                            <span class="fw-bold">{{ $product->kindLabel() }}</span>
+                                        </li>
+                                        <li class="mb-3 d-flex justify-content-between border-bottom pb-2">
+                                            <span class="text-muted">Producto:</span>
+                                            <span class="fw-bold">{{ $product->name }}</span>
+                                        </li>
                                         <li class="mb-3 d-flex justify-content-between border-bottom pb-2">
                                             <span class="text-muted">Titular:</span>
                                             <span class="fw-bold">{{ $booking->client }}</span>

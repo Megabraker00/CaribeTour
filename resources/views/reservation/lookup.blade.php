@@ -39,6 +39,13 @@
                         </div>
                         <div class="card-body">
                             <p><strong>Estado:</strong> {{ $booking->statusRecord->name ?? $booking->status_id }}</p>
+                            @php
+                                $reservedProduct = $booking->itineraries->first()?->product;
+                            @endphp
+                            @if ($reservedProduct)
+                                <p><strong>Tipo:</strong> {{ $reservedProduct->kindLabel() }}</p>
+                                <p><strong>Producto:</strong> {{ $reservedProduct->name }}</p>
+                            @endif
                             <p><strong>Titular:</strong> {{ $booking->client }}</p>
                             <p><strong>Total:</strong> {{ $booking->formattedPassengersTotal() }} {{ $booking->currency }}</p>
                             <p><strong>Pasajeros:</strong></p>

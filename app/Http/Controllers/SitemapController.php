@@ -57,7 +57,7 @@ class SitemapController extends Controller
             ->whereNull('parent_id')
             ->publiclyAvailable()
             ->whereHas('subCategories.products', function ($products) {
-                $products->publicVisibleTour();
+                $products->publicVisibleBookable();
             })
             ->orderBy('slug')
             ->get();
@@ -73,7 +73,7 @@ class SitemapController extends Controller
                 $parent->whereNull('parent_id');
             })
             ->whereHas('products', function ($products) {
-                $products->publicVisibleTour();
+                $products->publicVisibleBookable();
             })
             ->with('parentCategory')
             ->orderBy('slug')
@@ -87,7 +87,7 @@ class SitemapController extends Controller
         }
 
         $tours = Product::query()
-            ->publicVisibleTour()
+            ->publicVisibleBookable()
             ->whereHas('category', function ($category) {
                 $category->whereNotNull('parent_id');
             })

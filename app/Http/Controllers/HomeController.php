@@ -7,7 +7,6 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\Slide;
 use App\Models\Status;
-use App\Models\Type;
 use App\Support\PublicCatalogCache;
 use Illuminate\Support\Facades\DB;
 
@@ -48,10 +47,10 @@ class HomeController extends Controller
                 ->latest('id')
                 ->first();
 
-            $featured_excursions = Product::with('category.parentCategory')
-                ->whereHas('type', static fn ($type) => $type->where('slug', Type::EXCURSION))
-                ->whereStatusSlug(Status::PRODUCT_ACTIVE)
-                ->inPublicCategory()
+            $featured_excursions = Product::query()
+                ->publicVisibleExcursion()
+                ->with(['category.parentCategory', 'mainImage'])
+                ->orderBy('name')
                 ->take(6)
                 ->get();
 

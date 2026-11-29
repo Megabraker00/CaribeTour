@@ -127,80 +127,26 @@
                 </div>
 
                 <div class="col-md-6">
-                    <a href="excursiones" class="text-decoration-none" title="Ver Todos Las Excursiones">
+                    <a href="{{ route('destinos') }}" class="text-decoration-none" title="Ver los destinos">
                         <h2 class="h4 border-bottom mb-4 fw-normal">Excursiones</h2>
                     </a>
                     <div class="row">
-                        <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
-                            <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_16.jpg') }}"
-                                    class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Excursiones">
-                                <div class="card-body">
-
-                                    <h3 class="h6 card-subtitle mb-2 text-muted fw-normal">Excusrsion al Páramo</h3>
-                                </div>
+                        @forelse ($featured_excursions as $excursion)
+                            <div class="col-sm-6 col-lg-4 mb-3">
+                                <a href="{{ $excursion->publicHref() }}" class="text-decoration-none">
+                                    <div class="card shadow zoom-out">
+                                        <img loading="lazy" src="{{ \App\Support\CardImage::card($excursion->mainImage?->path ?? 'images/image_16.jpg') }}"
+                                            class="img-aspect-4-3 card-img mb-2 img-fluid" alt="{{ $excursion->name }}">
+                                        <div class="card-body">
+                                            <h3 class="h6 card-subtitle mb-2 text-muted fw-normal">{{ $excursion->name }}</h3>
+                                        </div>
+                                    </div>
+                                </a>
                             </div>
-                        </div>
-
-                        <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
-                            <div class="card shadow  zoom-out">
-                                    <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_17.jpg') }}"
-                                        class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Excursiones">
-                                <div class="card-body">
-
-                                    <h3 class="h6 card-subtitle mb-2 text-muted fw-normal">Galopando por el Caribe</h3>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
-                            <div class="card shadow  zoom-out">
-                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_14.jpg') }}"
-                                    class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Tocando el Cielo">
-                                <div class="card-body">
-
-                                    <h3 class="h6 card-subtitle mb-2 text-muted fw-normal">Tocando el Cielo</h3>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
-                            <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_9.jpg') }}"
-                                    class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Excursion al Páramo">
-                                <div class="card-body">
-
-                                    <h3 class="h6 card-subtitle mb-2 text-muted fw-normal">Excursion al Páramo</h3>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
-                            <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_10.jpg') }}"
-                                    class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Galopando por el Caribe">
-                                <div class="card-body">
-
-                                    <h3 class="h6 card-subtitle mb-2 text-muted fw-normal">Galopando por el Caribe</h3>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-6 col-md-6 col-lg-4 mb-3">
-                            <a href="#" class="text-decoration-none">
-                            <div class="card shadow zoom-out">
-                                <img loading="lazy" src="{{ \App\Support\CardImage::card('images/image_11.jpg') }}"
-                                    class="img-aspect-4-3 card-img mb-2 img-fluid" alt="Tocando el Cielo">
-                                <div class="card-body">
-
-                                    <h3 class="h6 card-subtitle mb-2 text-muted fw-normal">Tocando el Cielo</h3>
-                                </div>
-                            </div>
-                            </a>
-                        </div>
-
+                        @empty
+                            <p>No hay excursiones disponibles.</p>
+                        @endforelse
                     </div>
-
                 </div>
 
                 <div class="col-md-3 mb-4">

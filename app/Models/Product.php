@@ -180,6 +180,13 @@ class Product extends Model
         return $stars;
     }
 
+    public function kindLabel(): string
+    {
+        $this->loadMissing('type');
+
+        return $this->type?->slug === Type::EXCURSION ? 'Excursión' : 'Tour';
+    }
+
     public function starsLabel(): string
     {
         $stars = $this->stars();
@@ -189,6 +196,20 @@ class Product extends Model
         }
 
         return 'Categoría: '.$stars.' '.($stars === 1 ? 'estrella' : 'estrellas');
+    }
+
+    /**
+     * Tour o excursión activos y reservables: categoría publicada y una salida de hoy o posterior.
+     */
+    public function scopePublicVisibleBookable(Builder $query): Builder
+    {
+        return $query
+            ->whereStatusSlug(Status::PRODUCT_ACTIVE)
+            ->whereHas('type', static fn ($type) => $type->whereIn('slug', [Type::TOUR, Type::EXCURSION]))
+            ->whereHas('itineraries', function ($itineraries) {
+                $itineraries->withBookableDeparture();
+            })
+            ->inPublicCategory();
     }
 
     /**
@@ -254,7 +275,7 @@ class Product extends Model
             return null;
         }
 
-        if ($this->type?->slug === Type::TOUR) {
+        if (in_array($this->type?->slug, [Type::TOUR, Type::EXCURSION], true)) {
             $country = $this->category?->parentCategory?->slug;
             $province = $this->category?->slug;
             if ($country === null || $country === '' || $province === null || $province === '') {
@@ -272,13 +293,13 @@ class Product extends Model
     }
 
     /**
-     * Servicio activo visible en la web: no es un tour y su categoría está publicada.
+     * Servicio activo visible en la web. Tours y excursiones tienen ficha en destinos.
      */
     public function scopePublicVisibleService(Builder $query): Builder
     {
         return $query
             ->whereStatusSlug(Status::PRODUCT_ACTIVE)
-            ->whereHas('type', static fn ($type) => $type->where('slug', '!=', Type::TOUR))
+            ->whereHas('type', static fn ($type) => $type->whereNotIn('slug', [Type::TOUR, Type::EXCURSION]))
             ->inPublicCategory();
     }
 
@@ -315,7 +336,7 @@ class Product extends Model
         $query = Itinerary::query()
             ->bookableInStock()
             ->whereHas('product', function (Builder $product) use ($ids, $byParent) {
-                $product->publicVisibleTour();
+                $product->publicVisibleBookable();
 
                 if ($byParent) {
                     $product->whereHas('category', function (Builder $category) use ($ids) {

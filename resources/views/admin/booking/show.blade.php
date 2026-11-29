@@ -328,7 +328,7 @@
                 @foreach($booking->itineraries as $orden => $itinerary)
                 <div class="mb-4">
                     <h5 class="border-bottom pb-2">
-                        Itinerario {{ $orden + 1 }}: {{ $itinerary->product->name ?? 'Producto' }}
+                        Itinerario {{ $orden + 1 }}: {{ $itinerary->product?->kindLabel() ?? 'Producto' }} — {{ $itinerary->product->name ?? 'Producto' }}
                         @if($itinerary->departure_t && $itinerary->arrival_t)
                             <small class="text-muted">— Desde {{ $itinerary->departure_t->name }} hasta {{ $itinerary->arrival_t->name }}</small>
                         @endif
