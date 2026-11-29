@@ -64,75 +64,62 @@
                 <hr>
 
                 
-                <form method="post" class="mb-4">
-                    <fieldset>
-                        <legend>Deja tu comentario</legend>
-                        <div class="row">
-
-                            <div class="mb-3 col">
-                                
-                                <label class="form-label"><strong>Email</strong></label>
-                                <input class="form-control" type="email" name="email" placeholder="Email" required>
-                            </div>
-                            <div class="mb-3 col">
-                                
-                                <label class="form-label"><strong>Nick Name</strong></label>
-                                <input class="form-control" name="nick-name" placeholder="Nick Name" required>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-
-                            <label class="form-label"><strong>Comentario</strong></label>
-                            <textarea rows="7" class="form-control" name="comentario" placeholder="Tu Comentario"></textarea>
-                        </div>
-
-                    </fieldset>
-                    <input type="submit" class="btn btn-primary" value="Comentar">
-                </form>
-
-                <h4>
-                    <i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> Comentarios 
-                    <span class="badge rounded-pill bg-secondary ms-2">75</span>
-                </h4>
-                <hr>
-
                 <div id="comentarios">
-                    <div class="card mb-4">
-                        <div class="card-body">
+                    <h2 class="h4">
+                        <i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> Comentarios
+                        <span class="badge rounded-pill bg-secondary ms-2">{{ $post->comments->count() }}</span>
+                    </h2>
+                    <hr>
 
-                            <h5 class="card-title">
-                                Megrabraker 
-                            </h5>
-                            <p class="card-text">
-                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Possimus eaque unde molestias culpa? Tempore excepturi odio adipisci dicta molestias explicabo, debitis eveniet reprehenderit nulla nemo inventore quae sequi. Ipsum, voluptates!
-                            </p>
-                            <div>
-                                <i class="bi bi-hand-thumbs-up-fill" title="Me Gusta" aria-hidden="true"></i>
-                                <i class="bi bi-hand-thumbs-down-fill" title="No me gusta" aria-hidden="true"></i>
-                                <time datetime="19-09-2024">19-09-2024</time>
+                    @if (session('success'))
+                        <div class="alert alert-success" role="status">{{ session('success') }}</div>
+                    @endif
+
+                    <form method="post" action="{{ route('blogs.comments.store', $post->slug) }}" class="mb-4">
+                        @csrf
+                        @include('partials.form-trap')
+                        <fieldset>
+                            <legend>Deja tu comentario</legend>
+                            <div class="row">
+                                <div class="mb-3 col-md-6">
+                                    <label for="comment-name" class="form-label"><strong>Nombre</strong></label>
+                                    <input id="comment-name" class="form-control @error('name') is-invalid @enderror" type="text" name="name" value="{{ old('name') }}" maxlength="100" required @error('name') aria-invalid="true" aria-describedby="comment-name-error" @enderror>
+                                    @error('name')
+                                        <div id="comment-name-error" class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="mb-3 col-md-6">
+                                    <label for="comment-email" class="form-label"><strong>Correo electrónico</strong></label>
+                                    <input id="comment-email" class="form-control @error('email') is-invalid @enderror" type="email" name="email" value="{{ old('email') }}" maxlength="100" required @error('email') aria-invalid="true" aria-describedby="comment-email-error" @enderror>
+                                    @error('email')
+                                        <div id="comment-email-error" class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
-
-                        </div>
-                    </div>
-
-                    <div class="card mb-4">
-                        <div class="card-body">
-
-                            <h5 class="card-title">
-                                Megrabraker 
-                            </h5>
-                            <p class="card-text">
-                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Possimus eaque unde molestias culpa? Tempore excepturi odio adipisci dicta molestias explicabo, debitis eveniet reprehenderit nulla nemo inventore quae sequi. Ipsum, voluptates!
-                            </p>
-                            <div>
-                                <i class="bi bi-hand-thumbs-up-fill" aria-hidden="true"></i>
-                                <i class="bi bi-hand-thumbs-down-fill" aria-hidden="true"></i>
-                                <time datetime="19-09-2024">19-09-2024</time>
+                            <div class="mb-3">
+                                <label for="comment-body" class="form-label"><strong>Comentario</strong></label>
+                                <textarea id="comment-body" rows="7" class="form-control @error('comment') is-invalid @enderror" name="comment" maxlength="2000" required @error('comment') aria-invalid="true" aria-describedby="comment-body-error" @enderror>{{ old('comment') }}</textarea>
+                                @error('comment')
+                                    <div id="comment-body-error" class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
+                        </fieldset>
+                        <button type="submit" class="btn btn-primary">Comentar</button>
+                    </form>
 
-                        </div>
-                    </div>
-
+                    @forelse ($post->comments as $comment)
+                        <article class="card mb-4">
+                            <div class="card-body">
+                                <h3 class="h5 card-title">{{ $comment->name }}</h3>
+                                <p class="card-text">{!! nl2br(e($comment->comment)) !!}</p>
+                                @if ($comment->created_at)
+                                    <time datetime="{{ $comment->created_at->toDateString() }}">{{ $comment->created_at->format('d-m-Y') }}</time>
+                                @endif
+                            </div>
+                        </article>
+                    @empty
+                        <p>Todavía no hay comentarios.</p>
+                    @endforelse
                 </div>
 
 

@@ -44,6 +44,9 @@ Route::controller(ServiceController::class)->group(function () {
 Route::get('/blog', [PostController::class, 'index'])->name('blogs');
 
 Route::get('/blog/{post:slug}', [PostController::class, 'show'])->name('blogs.show');
+Route::post('/blog/{post:slug}/comentarios', [PostController::class, 'storeComment'])
+    ->middleware(['throttle:comment', 'form.trap'])
+    ->name('blogs.comments.store');
 
 Route::permanentRedirect('/blogs', '/blog');
 

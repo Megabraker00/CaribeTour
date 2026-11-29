@@ -6,13 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Booking;
 use App\Models\Client;
+use App\Models\Comment;
 use App\Models\ContactMessage;
 use App\Models\Invoice;
 use App\Models\Legal;
 use App\Models\Itinerary;
 use App\Models\Product;
 use App\Models\Status;
+use App\Models\Subscriber;
 use App\Support\ProductCatalog;
+use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 
@@ -155,6 +158,68 @@ class DatatableController extends Controller
             })
             ->orderColumn('status_name', 'status_id $1')
             ->orderColumn('author', 'created_user_id $1')
+            ->toJson();
+    }
+
+    public function blogComments()
+    {
+        $query = Comment::query()
+            ->with(['blog', 'statusRecord'])
+            ->select('blog_comments.*');
+
+        return DataTables::eloquent($query)
+            ->addColumn('blog_name', function (Comment $comment) {
+                return $comment->blog?->name ?? '—';
+            })
+            ->addColumn('excerpt', function (Comment $comment) {
+                return Str::limit($comment->comment, 80);
+            })
+            ->addColumn('status_name', function (Comment $comment) {
+                return $comment->statusRecord->name ?? (string) $comment->status_id;
+            })
+            ->addColumn('status_slug', function (Comment $comment) {
+                return $comment->statusRecord->slug ?? '';
+            })
+            ->filterColumn('blog_name', function ($query, $keyword) {
+                $query->whereHas('blog', function ($q) use ($keyword) {
+                    $q->where('name', 'like', "%{$keyword}%");
+                });
+            })
+            ->filterColumn('excerpt', function ($query, $keyword) {
+                $query->where('comment', 'like', "%{$keyword}%");
+            })
+            ->filterColumn('status_name', function ($query, $keyword) {
+                $query->whereHas('statusRecord', function ($q) use ($keyword) {
+                    $q->where('name', 'like', "%{$keyword}%");
+                });
+            })
+            ->orderColumn('blog_name', 'blog_id $1')
+            ->orderColumn('excerpt', 'comment $1')
+            ->orderColumn('status_name', 'status_id $1')
+            ->toJson();
+    }
+
+    public function subscribers()
+    {
+        $query = Subscriber::query()->with('statusRecord')->select('subscribers.*');
+
+        return DataTables::eloquent($query)
+            ->addColumn('status_name', function (Subscriber $subscriber) {
+                return $subscriber->statusRecord->name ?? '—';
+            })
+            ->addColumn('joined_on', function (Subscriber $subscriber) {
+                return $subscriber->created_at?->timezone('Europe/Madrid')->format('d/m/Y') ?? '—';
+            })
+            ->filterColumn('status_name', function ($query, $keyword) {
+                $query->whereHas('statusRecord', function ($q) use ($keyword) {
+                    $q->where('name', 'like', "%{$keyword}%");
+                });
+            })
+            ->filterColumn('joined_on', function ($query, $keyword) {
+                $query->where('created_at', 'like', "%{$keyword}%");
+            })
+            ->orderColumn('status_name', 'status_id $1')
+            ->orderColumn('joined_on', 'created_at $1')
             ->toJson();
     }
 

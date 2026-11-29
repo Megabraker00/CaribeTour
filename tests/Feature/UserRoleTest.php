@@ -76,9 +76,11 @@ class UserRoleTest extends TestCase
             'admin/facturas',
             'admin/pagos',
             'admin/blogs',
-            'admin/legal',
+            'admin/comentarios',
+            'admin/suscriptores',
             'fa-suitcase',
             'fa-cog',
+            'admin/legal',
         ] as $marker) {
             $at = strpos($html, $marker, $cursor);
             $this->assertNotFalse($at, $marker);

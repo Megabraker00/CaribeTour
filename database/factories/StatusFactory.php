@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Blog;
+use App\Models\Comment;
 use App\Models\Booking;
 use App\Models\Category;
 use App\Models\Client;
@@ -111,6 +112,14 @@ class StatusFactory extends Factory
         return $this->sequence(
             ['id' => 90, 'slug' => Status::LEGAL_PUBLISHED, 'name' => 'Publicado', 'statusable' => Legal::class, 'is_system' => true],
             ['id' => 91, 'slug' => Status::LEGAL_DRAFT, 'name' => 'Borrador', 'statusable' => Legal::class, 'is_system' => true],
+        );
+    }
+
+    public function forComment(): static
+    {
+        return $this->sequence(
+            ['id' => 100, 'slug' => Status::COMMENT_PUBLISHED, 'name' => 'Publicado', 'statusable' => Comment::class, 'is_system' => true],
+            ['id' => 101, 'slug' => Status::COMMENT_PENDING, 'name' => 'Pendiente', 'statusable' => Comment::class, 'is_system' => true],
         );
     }
 
