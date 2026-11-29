@@ -49,6 +49,10 @@ class RouteServiceProvider extends ServiceProvider
             return $this->formAttemptLimit($request, 5, 'email');
         });
 
+        RateLimiter::for('comment', function (Request $request) {
+            return $this->formAttemptLimit($request, 5, 'email');
+        });
+
         RateLimiter::for('password-email', function (Request $request) {
             return Limit::perMinute(5)
                 ->by($request->ip())

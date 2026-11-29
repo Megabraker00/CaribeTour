@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\CommentController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\HomeController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Admin\ReservationController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\LegalController;
 use App\Http\Controllers\Admin\StatusController;
+use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\TerminalController;
 use App\Http\Controllers\Admin\TypeController;
@@ -121,6 +123,16 @@ Route::resource('categories', CategoryController::class)->only([
 ]);
 
 Route::resource('blogs', BlogController::class)->names('admin.blogs');
+
+Route::resource('comentarios', CommentController::class)
+    ->parameters(['comentarios' => 'comment'])
+    ->except(['edit', 'update'])
+    ->names('admin.comments');
+
+Route::post('/comentarios/{comment}/publicar', [CommentController::class, 'publish'])
+    ->name('admin.comments.publish');
+
+Route::get('/suscriptores', [SubscriberController::class, 'index'])->name('admin.subscribers.index');
 
 Route::resource('legal', LegalController::class)->names('admin.legal');
 

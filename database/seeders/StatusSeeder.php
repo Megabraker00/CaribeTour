@@ -34,6 +34,10 @@ class StatusSeeder extends Seeder
             Status::factory()->count(2)->forLegal()->create();
         }
 
+        if (!Status::query()->where('statusable', \App\Models\Comment::class)->where('slug', Status::COMMENT_PUBLISHED)->exists()) {
+            Status::factory()->count(2)->forComment()->create();
+        }
+
         if (!Status::query()->where('statusable', \App\Models\Employee::class)->where('slug', Status::EMPLOYEE_ACTIVE)->exists()) {
             Status::factory()->count(2)->forEmployee()->create();
         }

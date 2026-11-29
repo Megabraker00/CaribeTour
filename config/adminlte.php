@@ -346,9 +346,14 @@ return [
             'icon' => 'fas fa-fw fa-newspaper',
         ],
         [
-            'text' => 'Legal',
-            'url' => 'admin/legal',
-            'icon' => 'fas fa-fw fa-balance-scale',
+            'text' => 'Comentarios',
+            'url' => 'admin/comentarios',
+            'icon' => 'fas fa-fw fa-comments',
+        ],
+        [
+            'text' => 'Suscriptores',
+            'url' => 'admin/suscriptores',
+            'icon' => 'fas fa-fw fa-user-plus',
         ],
         [
             'text' => 'Diapositivas',
@@ -385,6 +390,11 @@ return [
             'text' => 'Configuración',
             'icon' => 'fas fa-fw fa-cog',
             'submenu' => [
+                [
+                    'text' => 'Legal',
+                    'icon' => 'fas fa-fw fa-balance-scale',
+                    'url' => 'admin/legal',
+                ],
                 [
                     'text' => 'Tipos',
                     'icon' => 'fas fa-fw fa-tags',

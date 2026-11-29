@@ -10,4 +10,10 @@ class Subscriber extends Model
 {
     use BelongsToStatus;
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'status_id',
+    ];
 }

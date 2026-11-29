@@ -26,6 +26,12 @@ class RejectFormTrap
 
     private function discard(Request $request): Response
     {
+        if ($request->routeIs('blogs.comments.store')) {
+            return redirect()
+                ->back()
+                ->with('success', 'Hemos recibido tu comentario. Lo publicaremos cuando lo revisemos.');
+        }
+
         if ($request->routeIs('contacto.store')) {
             return redirect()
                 ->route('contacto')

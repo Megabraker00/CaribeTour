@@ -33,8 +33,8 @@
                             @include('components.blog-author', ['blog' => $blog])
                         </div>
                         <div class="card-footer">
-                            <i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> Comentarios 
-                            <span class="badge rounded-pill bg-secondary ms-2">75</span>
+                            <i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> Comentarios
+                            <span class="badge rounded-pill bg-secondary ms-2">{{ $blog->published_comments_count }}</span>
                             <i class="bi bi-eye-fill" aria-hidden="true"></i>3.654
 
                             <div title="Etiquetas">

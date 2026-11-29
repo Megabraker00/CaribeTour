@@ -65,9 +65,9 @@ class User extends Authenticatable
         return $this->hasMany(Product::class, 'created_user_id');
     }
 
-    public function bills(): HasMany
+    public function invoices(): HasMany
     {
-        return $this->hasMany(Bill::class);
+        return $this->hasMany(Invoice::class, 'created_user_id');
     }
 
     public function employees(): HasMany
